@@ -122,10 +122,10 @@ function App() {
                   vpref.current!.style.display = "flex";
                 }}
               >
-                <p>
+                <p id="project-name">
                   <strong>{project.name}</strong>
                 </p>
-                <p>Date created: {project.dateC}</p>
+                <p id="project-date">Date created: {project.dateC}</p>
                 <p>Date modified: {project.dateM}</p>
                 <p>Author: {project.author}</p>
                 <section>
@@ -277,6 +277,35 @@ function App() {
             </p>
             <p ref={authorpv}>Project Author</p>
           </section>
+          <button
+            onClick={() => {
+              namepe.current!.placeholder = namepv.current!.innerText;
+              descriptionpe.current!.placeholder = namepv.current!.innerText;
+              authorpe.current!.value = authorpv.current!.innerText;
+              epref.current!.style.display = "flex";
+              vpref.current!.style.display = "none";
+              namepv.current!.innerText = "Project Name";
+              descriptionpv.current!.innerText = "Project Description";
+              authorpv.current!.innerText = "Project Author";
+            }}
+          >
+            Edit Project
+          </button>
+          <button
+            onClick={() => {
+              setProjects(
+                projects.filter(
+                  (value) => value.name !== namepv.current!.innerText
+                )
+              );
+              vpref.current!.style.display = "none";
+              namepv.current!.innerText = "Project Name";
+              descriptionpv.current!.innerText = "Project Description";
+              authorpv.current!.innerText = "Project Author";
+            }}
+          >
+            Delete Project
+          </button>
         </section>
       </main>
       <footer>
